@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="写真やイラストを2枚重ねて、なぞると上の絵が消えて下の絵が出るページの作り方。用意するものと、AIへの頼み方に入れる指定の要点をまとめた特典ページです。" />
+<meta name="description" content="写真やイラストを2枚重ねて、なぞると上の絵が消えて下の絵が出るページの作り方。参考動画をAIに分析させて作ってもらった、実際に使った指示文の全文と、その後の直し方の実例をまとめた特典ページです。" />
 <link rel="icon" href="data:," />
 <title>削ると下の絵が出るページの作り方</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -170,6 +170,8 @@ border-radius: 16px; padding: 18px 18px 14px;
 margin: 0; white-space: pre-wrap; word-break: break-word; line-break: strict;
 font-family: "Noto Sans JP", system-ui, sans-serif; font-size: 15px; line-height: 1.9;
 }
+.prompt-box pre.small { font-size: 13.5px; line-height: 1.8;}
+.prompt-box pre.scroll { max-height: 420px; overflow-y: auto;}
 .prompt-actions { display: flex; justify-content: flex-end; margin-top: 12px;}
 .copy-btn {
 display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
@@ -182,6 +184,12 @@ font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 15px;
 .copy-btn.done { background: #3d9e6b; color: #fff;}
 .tumble { margin: 14px 2px 0; font-size: 14px; color: var(--ink-soft);}
 .tumble b { color: var(--ink);}
+
+/* ---------- log list ---------- */
+ol.log { margin: 0; padding-left: 1.5em;}
+ol.log li { padding: 5px 0;}
+ol.log li b { font-family: "M PLUS Rounded 1c", sans-serif;}
+ol.log li span { color: var(--ink-soft); font-size: 14px;}
 
 /* ---------- lists ---------- */
 ul.plain { margin: 0; padding-left: 1.3em;}
@@ -224,7 +232,7 @@ html { scroll-behavior: auto;}
 <span class="hero-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>公式LINE特典</span>
 <h1><span class="nb">削ると<span class="accent">下の絵</span>が出る</span><br /><span class="nb">ページの作り方</span></h1>
 <p class="sub"><span class="nb">なぞると、別の絵が</span><br /><span class="nb">顔を出すページです</span></p>
-<p class="lead">写真やイラストを<span class="nb">2枚</span>重ねて、上の絵を指やマウスでなぞると、その部分だけ消えて下の絵が出てくる。そんなページが、AIに頼むと作れます。この特典は、<span class="nb">用意するもの</span>と、頼み方に<span class="nb">入れる指定の要点</span>をまとめたものです。プログラムの知識は要りません。</p>
+<p class="lead">写真やイラストを<span class="nb">2枚</span>重ねて、上の絵を指やマウスでなぞると、その部分だけ消えて下の絵が出てくる。そんなページの作り方です。この特典には、<b>実際に使った指示文の全文</b>をそのまま載せました。しかもその指示文は、自分で書いたものではありません。<span class="nb">作りたい動きの動画</span>をAIに見せて分析させ、指示文を作ってもらったものです。プログラムの知識は要りません。</p>
 <p class="note">上の絵と下の絵で<span class="nb">雰囲気がガラッと変わる</span>組み合わせにすると、なぞったときの驚きが大きくなります。組み合わせの例は下に置きました。</p>
 <div class="hero-chips">
 <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>材料は画像2枚</span>
@@ -237,7 +245,8 @@ html { scroll-behavior: auto;}
 <nav class="stepnav" aria-label="ステップへの移動">
 <a href="#about"><span class="n">1</span>どんなページ？</a>
 <a href="#prepare"><span class="n">2</span>用意するもの</a>
-<a href="#ask"><span class="n">3</span>頼み方の要点</a>
+<a href="#prompt"><span class="n">3</span>実際に使った指示文</a>
+<a href="#fix"><span class="n">4</span>その後の直し方</a>
 <a href="#caution"><span class="n">!</span>注意点</a>
 </nav>
 
@@ -257,6 +266,7 @@ html { scroll-behavior: auto;}
 <h2 class="section-title">用意するもの</h2>
 <section class="card" id="prepare">
 <ul class="plain">
+<li><b>作りたい動きの参考動画</b>（「こんなページを作りたい」の見本になる動画や画面録画。これをAIに見せて、指示文を作ってもらいます）</li>
 <li><b>同じ構図の画像<span class="nb">2枚</span></b>（上の絵用と、下の絵用）。人物なら<span class="nb">同じ向き・同じ大きさ</span>でそろえると、なぞったときに絵がズレて見えません</li>
 <li><b>頼み先のAI</b>（ページを作れるAIチャットや、制作を手伝ってくれるAI）</li>
 </ul>
@@ -267,31 +277,633 @@ html { scroll-behavior: auto;}
 <h2 class="section-title">順番</h2>
 <section class="card">
 <ol class="flow">
+<li><b>参考動画をAIに見せて、指示文を作ってもらう</b> <span>（「この動画みたいなページを作るための指示文を書いて」と頼む。下に実物を載せました）</span></li>
 <li><b>画像を2枚そろえる</b> <span>（同じ構図で。上が「表の顔」、下が「隠したい絵」）</span></li>
-<li><b>要点を入れてAIに頼む</b> <span>（下の「頼み方の要点」を全部入れる）</span></li>
+<li><b>指示文と画像2枚を、作り手のAIに渡す</b> <span>（指示文はコピーしてそのまま貼る）</span></li>
 <li><b>出てきたページを触って確かめる</b> <span>（スマホでもなぞれるか、文字が消えていないか）</span></li>
+<li><b>気になる所は短い言葉で直してもらう</b> <span>（実例は下の「その後の直し方」にあります）</span></li>
 </ol>
 </section>
 
-<!-- ===== 頼み方の要点 ===== -->
-<h2 class="section-title">頼み方の要点</h2>
+<!-- ===== 実際に使った指示文 ===== -->
+<h2 class="section-title">実際に使った指示文</h2>
 
-<section class="card" id="ask">
+<section class="card" id="prompt">
 <div class="step-head">
 <span class="num">1</span>
-<h3>入れる指定は、この6つ</h3>
-<span class="tag">要点だけ</span>
+<h3>最初の指示文（全文）</h3>
+<span class="tag">実物そのまま</span>
 </div>
-<div class="memo">頼み方の<span class="nb">全文</span>ではなく、<b>入れるべき指定の要点</b>です。「こんなページを作って」と切り出して、下の6つを<span class="nb">全部入れて</span>頼んでください。1つでも欠けると、ただの画像表示ページになりやすいです。</div>
-<ul class="plain">
-<li><b>2枚の画像を重ねる</b>：用意した2枚を、画面いっぱいに<span class="nb">同じ大きさ・同じ位置</span>で重ねて表示する。下の画像が「隠れている絵」になる</li>
-<li><b>なぞると上が消える</b>：ポインタ（マウスや指）の動きに合わせて、上の画像を<span class="nb">太いブラシ状</span>に消す。消し跡のふちは、少しギザギザした「こすった感じ」にする</li>
-<li><b>消した所から下が見える</b>：消えた部分からは、<span class="nb">下の画像</span>が見えるようにする</li>
-<li><b>跡は戻る</b>：なぞるのをやめて少し経つと、消えた跡が<span class="nb">だんだん縮んで</span>消え、上の画像が元に戻る</li>
-<li><b>スマホでも触って消せる</b>：指でなぞっても消えるようにし、なぞっている間は<span class="nb">画面がスクロールしない</span>ようにする</li>
-<li><b>文字は消えない</b>：タイトルやメニューなどの文字は、画像とは<span class="nb">別の層</span>に置いて、なぞっても消えないようにする</li>
-</ul>
-<p class="tumble"><b>コツ：</b>ブラシの大きさは「画面の短い辺の<span class="nb">2割くらい</span>」と伝えると、細かくなりすぎず、変化が分かりやすい消え方になります。</p>
+<div class="memo">英語で20の節に分かれた長い文面で、これと画像2枚を一緒に渡したら、ページが1回で形になりました。自分の作りたい動きに合わせて、画像の説明や細かい数字は書き換えてください。そのまま使っても大丈夫です。</div>
+<div class="prompt-box">
+<pre class="small scroll" id="prompt-main">Create a single self-contained HTML file that implements a full-screen premium developer portfolio hero section using the TWO uploaded images.
+
+IMAGE 1 = default/top image
+IMAGE 2 = hidden/bottom image
+
+The visual effect must behave like physically scratching or wiping IMAGE 1 away with a large irregular dry brush controlled by the user's cursor, temporarily revealing IMAGE 2 underneath.
+
+━━━━━━━━━━━━━━━━━━━━
+1. IMAGE ALIGNMENT — CRITICAL
+━━━━━━━━━━━━━━━━━━━━
+
+The two uploaded images were intentionally generated with matching compositions.
+
+They must remain perfectly aligned.
+
+Both images must use identical:
+- position
+- scale
+- crop
+- aspect ratio
+- object-fit: cover
+- object-position
+
+IMAGE 2 must be underneath.
+IMAGE 1 must be above.
+
+Do not animate or move either image.
+
+Hero:
+width: 100vw;
+height: 100vh;
+overflow: hidden;
+
+━━━━━━━━━━━━━━━━━━━━
+2. INITIAL STATE — CRITICAL
+━━━━━━━━━━━━━━━━━━━━
+
+When the page first loads:
+
+IMAGE 1 MUST cover 100% of the screen.
+
+There must be absolutely ZERO visible IMAGE 2.
+
+NO:
+- initial hole
+- scratch
+- brush mark
+- reveal
+- automatic animation
+- idle brush
+- reveal on the right
+- reveal in the center
+- reveal anywhere
+
+Do NOT create any brush stamp until the user actually interacts with the hero.
+
+━━━━━━━━━━━━━━━━━━━━
+3. THIS IS A PHYSICAL BRUSH REVEAL
+━━━━━━━━━━━━━━━━━━━━
+
+This is NOT:
+
+- a fade
+- crossfade
+- circular mask
+- spotlight
+- magnifying glass
+- radial gradient
+- clip-path circle
+- CSS circle mask
+- collection of circles
+- blur transition
+- full-image swap
+- lens effect
+
+The user should feel like they are physically SCRATCHING / WIPING / PAINTING IMAGE 1 away with a large dry grungy brush.
+
+IMAGE 2 becomes visible only underneath the scratched portions.
+
+━━━━━━━━━━━━━━━━━━━━
+4. IMPLEMENTATION
+━━━━━━━━━━━━━━━━━━━━
+
+Prefer HTML Canvas.
+
+Recommended structure:
+
+BOTTOM:
+IMAGE 2
+
+TOP:
+Canvas containing IMAGE 1
+
+UI / text:
+Separate layer above both images and unaffected by the mask.
+
+Each animation frame:
+
+1. Clear the canvas
+2. Draw IMAGE 1 covering the canvas
+3. Set:
+
+ctx.globalCompositeOperation = "destination-out"
+
+4. Draw all currently active procedural brush stamps
+5. Reset:
+
+ctx.globalCompositeOperation = "source-over"
+
+Rebuild the mask EVERY animation frame.
+
+Do not permanently erase pixels.
+
+━━━━━━━━━━━━━━━━━━━━
+5. BRUSH SIZE
+━━━━━━━━━━━━━━━━━━━━
+
+Use a large brush approximately:
+
+15–20% of the smaller viewport dimension.
+
+The brush must NOT look like a circle.
+
+It must have an organic dry-brush shape with:
+
+- irregular rough boundary
+- uneven width
+- torn edges
+- random protrusions
+- broken sections
+- imperfections
+- subtle internal gaps
+- elongated dry-brush holes
+
+The result should resemble scratching a physical photograph.
+
+━━━━━━━━━━━━━━━━━━━━
+6. PROCEDURAL BRUSH SHAPE
+━━━━━━━━━━━━━━━━━━━━
+
+Generate each brush shape procedurally.
+
+Use approximately 48 perimeter samples.
+
+A useful starting formula:
+
+radius =
+baseRadius *
+(
+  1
+  + 0.085 * Math.sin(3 * angle + time + seed)
+  + 0.048 * Math.sin(5 * angle - time * 1.15 + seed * 2.1)
+  + 0.022 * Math.sin(9 * angle + time * 0.6 + seed * 3.7)
+)
+
+Add subtle additional seeded irregularity.
+
+The shape must combine:
+
+- large-frequency bumps
+- medium irregularities
+- small edge imperfections
+
+Do NOT connect perimeter samples with obvious straight polygon edges.
+
+Convert them into a smooth irregular closed path using either:
+
+- Catmull-Rom interpolation
+
+OR
+
+- cubic Bézier curves.
+
+The overall shape should remain rough and organic despite the smooth interpolation.
+
+━━━━━━━━━━━━━━━━━━━━
+7. INTERNAL DRY-BRUSH TEXTURE
+━━━━━━━━━━━━━━━━━━━━
+
+Some brush stamps should contain small internal areas that are NOT erased.
+
+These create dry-brush texture.
+
+Use several subtle elongated irregular gaps/holes.
+
+They must NOT be perfect circles.
+
+They should resemble:
+- broken paint
+- dry bristles
+- scratched photographic material
+- uneven paint coverage
+
+Keep them subtle.
+
+Do not make the stroke visually noisy.
+
+━━━━━━━━━━━━━━━━━━━━
+8. CURSOR FOLLOWING
+━━━━━━━━━━━━━━━━━━━━
+
+Track the cursor inside the hero.
+
+Use a smoothly following brush position.
+
+Use approximately:
+
+const k = 1 - Math.pow(1 - 0.17, dt * 60);
+
+sx += (tx - sx) * k;
+sy += (ty - sy) * k;
+
+IMPORTANT:
+
+When the cursor FIRST ENTERS the hero, immediately set:
+
+sx = tx;
+sy = ty;
+
+Do NOT interpolate from an old/off-screen position.
+
+Otherwise an unwanted connecting scratch will appear.
+
+━━━━━━━━━━━━━━━━━━━━
+9. CONTINUOUS STROKE
+━━━━━━━━━━━━━━━━━━━━
+
+The reveal must follow the cursor PATH.
+
+Do not simply reveal one shape at the current cursor location.
+
+Store brush stamps along the movement path.
+
+Use spacing approximately:
+
+brushRadius * 0.09
+
+Interpolate between previous and current follower positions and place stamps along that segment.
+
+Every stamp must overlap heavily with neighboring stamps.
+
+Therefore:
+
+Slow left-to-right movement
+→ ONE continuous irregular brush stroke.
+
+Fast movement
+→ still ONE connected stroke.
+
+NEVER:
+
+O O O O O
+
+No visible isolated circular stamps.
+
+━━━━━━━━━━━━━━━━━━━━
+10. DIRECTIONAL BRUSH
+━━━━━━━━━━━━━━━━━━━━
+
+Calculate movement direction using:
+
+dx
+dy
+atan2(dy, dx)
+
+Slightly stretch the brush along the direction of movement.
+
+Horizontal movement:
+slightly horizontal brush.
+
+Vertical movement:
+slightly vertical brush.
+
+Diagonal movement:
+naturally diagonal brush.
+
+Do NOT over-stretch.
+
+Do NOT rotate dramatically.
+
+The result should feel like a physical brush naturally following the user's hand.
+
+━━━━━━━━━━━━━━━━━━━━
+11. BRUSH STAMP DATA
+━━━━━━━━━━━━━━━━━━━━
+
+Each brush stamp should store approximately:
+
+{
+  x,
+  y,
+  radius,
+  angle,
+  born,
+  seed
+}
+
+Additional deterministic procedural values may be stored if needed.
+
+━━━━━━━━━━━━━━━━━━━━
+12. TEMPORARY REVEAL — VERY IMPORTANT
+━━━━━━━━━━━━━━━━━━━━
+
+Each brush stamp has approximately:
+
+2.7 seconds lifetime.
+
+The reveal must NOT disappear by opacity fading.
+
+DO NOT use:
+- opacity
+- globalAlpha fading
+- CSS fading
+
+Instead, the physical brush shape must SHRINK over time.
+
+Calculate:
+
+const age = now - stamp.born;
+
+const life = Math.max(
+  0,
+  1 - age / 2.7
+);
+
+const currentRadius =
+  stamp.radius *
+  Math.pow(life, 0.85);
+
+Visual behavior:
+
+New stamp:
+large.
+
+After ~1 second:
+smaller.
+
+After ~2 seconds:
+very small.
+
+After ~2.7 seconds:
+gone.
+
+Remove expired stamps.
+
+Because the mask is rebuilt every frame, IMAGE 1 naturally covers the area again as each brush shape physically shrinks.
+
+There must be NO permanent ghosting.
+
+━━━━━━━━━━━━━━━━━━━━
+13. CURSOR LEAVE / RE-ENTRY
+━━━━━━━━━━━━━━━━━━━━
+
+When the cursor leaves the hero:
+
+STOP creating new brush stamps immediately.
+
+Do NOT create:
+- idle brush
+- stationary reveal
+- automatic reveal
+
+Existing strokes continue shrinking naturally until gone.
+
+When the cursor re-enters:
+
+Immediately initialize the follower at the NEW cursor position.
+
+Start a NEW stroke.
+
+Do NOT connect the new cursor position to the previous location.
+
+━━━━━━━━━━━━━━━━━━━━
+14. TOUCH SUPPORT
+━━━━━━━━━━━━━━━━━━━━
+
+Support mobile touch dragging.
+
+Touch behavior should match mouse behavior:
+
+- no reveal before interaction
+- touch begins → initialize follower there
+- dragging → continuous brush stroke
+- touch ends → stop new stamps
+- existing stamps shrink and disappear naturally
+
+Prevent unwanted scrolling only while appropriate for interacting with the hero.
+
+━━━━━━━━━━━━━━━━━━━━
+15. PERFORMANCE
+━━━━━━━━━━━━━━━━━━━━
+
+Target smooth 60 FPS.
+
+Use:
+
+requestAnimationFrame
+
+Support high-DPI screens using:
+
+devicePixelRatio
+
+Cap DPR around:
+
+Math.min(window.devicePixelRatio || 1, 2)
+
+Do NOT create DOM elements for individual brush stamps.
+
+Use Canvas rendering.
+
+Handle resize correctly.
+
+━━━━━━━━━━━━━━━━━━━━
+16. VISUAL QUALITY
+━━━━━━━━━━━━━━━━━━━━
+
+The effect should feel:
+
+- organic
+- physical
+- rough
+- grungy
+- tactile
+- continuous
+- sophisticated
+- premium
+
+Think:
+
+“A large dry brush scratching the surface of a physical photograph and temporarily exposing another reality underneath.”
+
+Do NOT add:
+
+- glow
+- neon brush borders
+- luminous edge
+- spotlight
+- blur
+- lens distortion
+
+The brush itself should remain invisible.
+
+Only the physical scratched/revealed area should be visible.
+
+━━━━━━━━━━━━━━━━━━━━
+17. UI LAYER
+━━━━━━━━━━━━━━━━━━━━
+
+Any portfolio:
+- heading
+- subtitle
+- buttons
+- navigation
+- UI elements
+
+must remain on a separate layer ABOVE the image/mask system.
+
+The scratch effect must NOT erase the website UI.
+
+Keep the implementation easy to customize.
+
+━━━━━━━━━━━━━━━━━━━━
+18. ACCEPTANCE TESTS
+━━━━━━━━━━━━━━━━━━━━
+
+The final implementation MUST pass ALL of these tests:
+
+TEST 1:
+Load page without touching mouse.
+→ 100% IMAGE 1.
+→ ZERO visible IMAGE 2.
+
+TEST 2:
+Move cursor for first time.
+→ Large irregular brush reveal appears at cursor.
+
+TEST 3:
+Move slowly left → right.
+→ ONE continuous grungy stroke.
+
+TEST 4:
+Move cursor quickly.
+→ Stroke remains connected with no gaps or isolated circles.
+
+TEST 5:
+Move horizontally / vertically / diagonally.
+→ Brush orientation subtly follows movement direction.
+
+TEST 6:
+Stop moving.
+→ Existing reveal physically shrinks.
+
+TEST 7:
+Wait approximately 2.7 seconds.
+→ Reveal disappears completely and IMAGE 1 is restored.
+
+TEST 8:
+Move cursor outside hero.
+→ No new reveal appears.
+
+TEST 9:
+Re-enter at a different location.
+→ New stroke begins at new cursor position.
+→ NO connecting line from previous location.
+
+TEST 10:
+Refresh page.
+→ No previous reveal or ghosting remains.
+
+━━━━━━━━━━━━━━━━━━━━
+19. STRICTLY FORBIDDEN
+━━━━━━━━━━━━━━━━━━━━
+
+DO NOT implement:
+
+- circular reveal
+- radial gradient
+- spotlight
+- glow ring
+- magnifying lens
+- blur transition
+- opacity fade
+- crossfade
+- full-image transition
+- image swap
+- CSS circle mask
+- clip-path circle
+- isolated circles
+- idle brush
+- automatic initial reveal
+- automatic animation
+- pre-existing mask
+- reveal appearing on the right before cursor interaction
+
+━━━━━━━━━━━━━━━━━━━━
+20. FINAL OUTPUT
+━━━━━━━━━━━━━━━━━━━━
+
+Return ONE complete self-contained HTML file containing:
+
+- HTML
+- CSS
+- JavaScript
+
+Do not omit any implementation code.
+
+Do not provide pseudocode.
+
+The result must be immediately runnable after assigning the two uploaded image files to IMAGE 1 and IMAGE 2.
+
+Prioritize:
+1. perfect image alignment
+2. zero initial reveal
+3. organic continuous dry-brush movement
+4. physically shrinking temporary trail
+5. smooth performance
+6. premium visual quality</pre>
+<div class="prompt-actions">
+<button class="copy-btn" type="button" data-copy="prompt-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>全文をコピー</button>
+</div>
+</div>
+<p class="tumble"><b>ポイント：</b>指示文を自分で考える必要はありません。「作りたい動きの動画」をAIに見せて、<span class="nb">この動きを再現する指示文を書いて</span>と頼めば、ここまでの文面をAIが用意してくれます。</p>
+</section>
+
+<!-- ===== その後の直し方 ===== -->
+<h2 class="section-title">その後の直し方</h2>
+
+<section class="card" id="fix">
+<div class="step-head">
+<span class="num">2</span>
+<h3>直しは短い言葉で十分</h3>
+<span class="tag">実例そのまま</span>
+</div>
+<div class="memo">最初の指示文で土台ができたら、あとは<b>短い言葉のやり取り</b>で仕上げます。下は実際に送った言葉の記録です。専門用語は使っていません。</div>
+<ol class="log">
+<li><b>「白い部分は何？」</b> <span>（画面のスクショを付けて質問。まず理由を聞く）</span></li>
+<li><b>「もう少し変化が欲しいよね。なんかアイデアある？」</b> <span>（改善案をAIに出させる）</span></li>
+<li><b>「1と2と4で試して」</b> <span>（出てきた案から、番号で選ぶだけ）</span></li>
+<li><b>「やっぱ白いのはいらないね」</b> <span>（気に入らない所は、短く伝えて戻す）</span></li>
+<li><b>「1枚目と2枚目の変化がわかりにくい。背景だけ目立ってる」</b> <span>（困っている所をそのまま言う）</span></li>
+<li><b>「白黒はやめて元の色に戻して」</b> <span>（AIの案が合わなければ、取り消しもひと言）</span></li>
+<li><b>「何か案ない？白黒以外」</b> <span>（別の案を出させる）</span></li>
+<li><b>「1と3で試して」</b> <span>（また番号で選ぶ）</span></li>
+<li><b>「元の色に戻す」</b> <span>（残したい部分だけ残して戻す）</span></li>
+<li><b>「文字直して」</b> <span>（最後にスクショを付けて、見出しなどを日本語に）</span></li>
+</ol>
+<p class="tumble"><b>コツ：</b>直しの言葉は短くて大丈夫です。「案を出して」「番号で選ぶ」「違うと思ったら戻す」の繰り返しで、ページは仕上がっていきます。</p>
+</section>
+
+<!-- ===== 付録：下の絵の作り直し ===== -->
+<h2 class="section-title">付録：下の絵の作り方</h2>
+
+<section class="card">
+<div class="step-head">
+<span class="num">3</span>
+<h3>下の絵を作り直す頼み方</h3>
+<span class="tag">画像生成用</span>
+</div>
+<div class="memo">下の絵は、上の絵を<span class="nb">参考画像</span>として渡し、<b>構図はそのまま、変える所だけ</b>を指定して作り直しました。実際に使った頼み方（採用した案）です。「プロンプトおね」と言えば、こういう画像生成用の文面もAIに出してもらえます。</div>
+<div class="prompt-box">
+<pre id="prompt-img">Use the attached image as a strict reference. Keep the exact same composition: same camera angle, same framing, same character position and scale, same chair, same laptop, same desk, same 16:9 aspect ratio. The character's face shape, eyes and short hair silhouette must stay recognizable. Do not move or resize anything. Only change what is listed below.
+
+Change: the white oversized jacket becomes a black tech jacket with glowing neon cyan and magenta piping. Hair color becomes deep midnight blue with cyan highlights. Headphones glow neon pink. Background becomes a dark futuristic developer workspace at night with floating holographic code screens, cloud diagrams and glowing network graphs in blue and purple. Confident smirk instead of the soft expression. Cinematic lighting, high detail, 16:9.</pre>
+<div class="prompt-actions">
+<button class="copy-btn" type="button" data-copy="prompt-img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>コピー</button>
+</div>
+</div>
+<p class="tumble"><b>変える所だけ書く</b>のがコツです。服・髪・背景・表情のように、変えたい項目を並べます。構図の固定は最初の文が担ってくれます。</p>
 </section>
 
 <!-- ===== 注意点 ===== -->
@@ -300,6 +912,7 @@ html { scroll-behavior: auto;}
 <ul class="plain">
 <li><b>2枚の画像は、構図をそろえて<span class="nb">ください</span>。</b>人物の位置や大きさがズレていると、なぞったときに<span class="nb">二重に</span>見えてしまいます。同じ写真から作った<span class="nb">別バージョン</span>同士が一番そろいます</li>
 <li><b>他人の写真やイラストを<span class="nb">使うとき</span>は、権利に気をつけてください。</b>自分で撮った写真や、自分で作った絵から始めるのが安心です</li>
+<li><b>参考動画を使うときも同じです。</b>動きの仕組みを学ぶための参考にとどめて、他人の動画や画像そのものは使わないでください</li>
 <li><b>AIの答えは、そのまま完成とは<span class="nb">限りません</span>。</b>出てきたページは必ず自分で触って確かめて、気になる所は「ここを直して」と<span class="nb">追加で頼んで</span>ください</li>
 <li><b>画像が重いと、開くのが遅くなります。</b>大きな写真は、そのまま使わず<span class="nb">小さくして</span>から渡すと、ページが軽くなります</li>
 </ul>
@@ -311,5 +924,31 @@ html { scroll-behavior: auto;}
 </footer>
 
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite">コピーしました</div>
+<script>
+document.querySelectorAll('.copy-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var target = document.getElementById(btn.getAttribute('data-copy'));
+    if (!target) return;
+    var text = target.innerText;
+    function done() {
+      btn.classList.add('done');
+      var toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(function () { btn.classList.remove('done'); toast.classList.remove('show'); }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); done();
+    }
+  });
+});
+</script>
 </body>
 </html>
